@@ -1,6 +1,7 @@
 
 import { test, expect } from '@playwright/test';
-import 'dotenv/config';
+import dotenv from 'dotenv';
+dotenv.config();
 
 test('Verify booking creation, retrieval and deletion using API chaining', async ({ request }) => {
 
@@ -65,7 +66,10 @@ test('Verify booking creation, retrieval and deletion using API chaining', async
   expect(authResponse.status()).toBe(200);
 
   const authResult = await authResponse.json();
-  const token = authResult.token;
+
+console.log('Authentication response:', authResult);
+
+const token = authResult.token;
 
   expect(token).toBeTruthy();
 
